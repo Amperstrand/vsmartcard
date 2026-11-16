@@ -48,6 +48,10 @@ AC_PROG_CXX
 AM_PROG_CC_C_O
 PKG_PROG_PKG_CONFIG
 AX_PTHREAD
+AS_IF([test "x$ax_pthread_ok" = "xyes" && test "x$WIN32" != "xyes"],
+      [AC_DEFINE([HAVE_PTHREAD], [1],
+                 [Define to 1 if POSIX threads are available and lock.c
+                  should use pthread_mutex instead of the no-op stub.])])
 AC_ARG_VAR([HELP2MAN],
            [absolute path to help2man used for man page generation of vicc])
 AC_PATH_PROG(HELP2MAN, help2man, not found)

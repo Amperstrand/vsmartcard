@@ -17,6 +17,10 @@
  * virtualsmartcard.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#ifdef HAVE_CONFIG_H
+#include "config.h"
+#endif
+
 #include <stdlib.h>
 
 #ifdef _WIN32
@@ -55,7 +59,7 @@ void free_lock(void *io_lock)
 
 int lock(void *io_lock)
 {
-    r = 0;
+    int r = 0;
     if (0 == pthread_mutex_lock(io_lock))
         r = 1;
     return r;
@@ -63,7 +67,7 @@ int lock(void *io_lock)
 
 int unlock(void *io_lock)
 {
-    r = 0;
+    int r = 0;
     if (0 == pthread_mutex_unlock(io_lock))
         r = 1;
     return r;
@@ -73,7 +77,7 @@ void *create_lock(void)
 {
     pthread_mutex_t *io_lock = malloc(sizeof *io_lock);
     if (io_lock) {
-        *io_lock = PTHREAD_MUTEX_INITIALIZER;
+        pthread_mutex_init(io_lock, NULL);
     }
     return io_lock;
 }
